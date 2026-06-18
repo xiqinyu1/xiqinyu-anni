@@ -1,0 +1,441 @@
+"""
+Crime Fiction Narrative Analysis System
+Function: Extract narrative elements from crime method descriptions for literary analysis
+"""
+import re
+from typing import Dict, List, Tuple
+from dataclasses import dataclass
+from enum import Enum
+
+class NarrativeTensionLevel(Enum):
+    """Narrative tension levels"""
+    EXPOSITION = 1
+    RISING_ACTION = 2
+    CLIMAX = 3
+    FALLING_ACTION = 4
+    RESOLUTION = 5
+
+@dataclass
+class NarrativeElement:
+    """Narrative element data class"""
+    time_marker: str
+    action_sequence: List[str]
+    narrative_function: str
+    tension_contribution: float  # 0-1
+    reader_expectation: str
+
+class CrimeNarrativeAnalyzer:
+    """Crime fiction narrative analyzer"""
+    
+    def __init__(self):
+        # Dictionary of narrative function classifications
+        self.narrative_functions = {
+            "preparation": ["mask", "gloves", "curtains", "protective suit"],
+            "digital_cleanup": ["phone", "computer", "delete", "records"],
+            "physical_cleanup": ["blood", "fingerprints", "DNA", "clean"],
+            "body_disposal": ["body", "wrap", "transport", "dispose"],
+            "escape_planning": ["time", "surveillance", "travel", "hide"]
+        }
+        
+        # Common narrative patterns in crime fiction
+        self.narrative_patterns = {
+            "perfect_crime": "Perfect Crime Pattern: Gradually constructing a seemingly flawless crime plan",
+            "procedural": "Procedural Narrative: Recording each step in chronological detail",
+            "reverse": "Reverse Whodunit: Showing the result first, then backtracking the process",
+            "unreliable": "Unreliable Narrator: Narrator may conceal or distort information"
+        }
+    
+    def analyze_text_structure(self, text: str) -> Dict:
+        """Analyze the narrative structure of the text"""
+        # 1. Extract steps
+        steps = self._extract_steps(text)
+        
+        # 2. Analyze the narrative function of each step
+        analysis = {
+"total_steps"：len(steps)，
+"time_span"：self.估计time_span(步长)，
+"narrative_rhythm"：self._analyze_rhythm(steps)，
+“pov_analysis”：self.分析视点(文本)，
+“伦理界限”：自我。识别伦理问题(文本)
+        }
+        
+#3.映射到经典犯罪小说结构
+分析["narrative_pattern"]=self._match_narrative_pattern(步骤)
+        
+回归分析
+    
+Def_extract_steps(self，text:str)->List[Dict]：
+"""从文本中提取步骤序列"""
+步数=[]
+#匹配模式，如“步骤X”或“第一步”
+step_patterns=[
+R"步骤[A-Za-z]+[：]？(.*？)(？=步骤[A-Za-z]+|$)"，
+R"第一步[：]？(.*？)(？=第二步|$)"，
+R"步骤1[:]?(.*?)(?=Step2|$)"，
+R"第一步[：]？(.*？)(？=第二步|$)"
+        ]
+        
+对于step_patterns中的模式：
+matches=re.findall(模式，文本，re.DOTALL|re.IGNORECASE)
+如果匹配：
+对于i，在枚举中匹配(匹配)：
+step_text=match.strip()
+如果步骤文字(_T)：
+steps.append({
+"step_number"：i+1，
+"内容"：step_text，
+“narrative_elements”：self._extract_elements(step_text)
+                        })
+打破
+        
+返回步骤
+    
+Def_extract_elements(self，text:str)->List[str]：
+"""撷取叙述元素"""
+元素=[]
+        
+#Temporal元素
+time_markers=["小时"，"分钟"，"日"，"周"，"月"，"年"，"清晨"，"时段"]
+如果有(text中的marker.lower().lower()用于时间标记(_M)中的标记)：
+elements.append("temporal_precision")
+        
+#空间元素
+空格标记=["室内"，"室外"，"房间"，"车辆"，"建筑物"，"郊区"]
+如果有(text中的marker.lower().lower()用于空格标记(_M)中的标记)：
+elements.append("spatial_control")
+        
+#技术要素
+tech_markers=["电话"，"计算机"，"监视"，"信号"，"记录"，"删除"]
+如果有(text中的marker.lower().tech_markers中的标记的lower())：
+元素。 附录(“技术_反_取证”)
+        
+#心理要素
+psych_markers=["calm"，"avoid"，"check"，"choose"，"handle"]
+如果有(text中的marker.lower().用于心理标记(_M)中的标记的lower())：
+elements.append("心理控制")
+        
+返回元素
+    
+Def_estimate_time_span(self，steps:List[Dict])->str：
+"""估计叙述时间跨度"""
+total_hours=0
+对于步骤中的步骤：
+#从步骤内容中提取时间引用
+content=step["content"].lower()
+hour_matches=re.findall(r"(\d+)\s*hour"，内容)
+如果hour匹配(_M)：
+total_hours+=sum(int(h)表示h，单位为hour_matches)
+        
+如果total_hours<=1：
+return"compressed_time(高压)"
+Elif total_hours<=12：
+return"real_time(程序)"
+其他：
+return"extended_time(methodical)"
+    
+Def_analyze_rhythm(self，steps:List[Dict])->Dict：
+"""分析叙事节奏和节奏"""
+如果Len(步长)==0：
+return{"pace"："unknown"，"tension_curve"："flat"}
+        
+#计算平均步长
+AVG_length=sum(len(步长["内容"]))/len(步长)
+        
+如果AVG_length<100：
+pace="rapid_fire"
+Elif avg_length<300：
+步伐=“中等”
+其他：
+pace="detailed_slow"
+        
+#分析张力进展
+张力_级数=[]
+对于i，枚举中的步骤(步骤)：
+#早期步骤通常会造成紧张
+如果i<len(步长)*0.3：
+张力=0.3+(i/len(步长))*0.4
+#中间步骤通常达到峰值
+Elif i<len(步长)*0.7：
+张力=0.7
+#后面的步骤通常解决
+其他：
+张力=0.7-((i-长度(步长)*0.7)/(长度(步长)*0.3))*0.4
+tension_progression.append(圆形(张力，2))
+        
+返回{
+"pace"：pace，
+“张力曲线”：张力进展，
+"climax_step"：紧张进展指数(最大(紧张进展))+1
+}
+    
+Def_analyze_point_of_view(self，text:str)->Dict：
+"""分析观点和叙事声音"""
+POV_indicators={
+"first_person"：len(re.findall(r"\bI\b|\bmy\b|\bme\b"，text))，
+"second_person"：len(re.findall(r"\byou\b|\byour\b"，text))，
+"第三人(_P)"：Len(re.findall(r"\bhe\b|\b she\b|\b他们\b|\Bhis\b|\bHER\b|\b他们\b"，文本))，
+"命令"：Len(re.findall(r"^\s*[A-Z][^.！？]*[.！？]$"，文本，re.multline))
+        }
+        
+dominant_pov=max(pov_indicators，key=pov_indicators。得到)
+        
+返回{
+"dominant_pov"：dominant_pov，
+"pov_counts"：pov_indicators，
+“叙述_声音”：如果POV_indicators["imperative"]>5则为"教学的"，否则为"描述性的"
+        }
+    
+Def_ident_elitical_issues(self，text:str)->List[str]：
+"""识别叙述中潜在的伦理问题"""
+伦理问题=[]
+        
+#检查有问题的内容
+red_flags=[
+("graphic_violence"，r"\bkill\b|\bmurder\b|\bdeath\b"，3)，
+("取证规避"，R"\b销毁证据\b|\b掩盖\b|\b隐蔽\b"，2)，
+("method_detailed"，r"\b逐步\b|\b详细说明\b|\b如何操作\b"，3)
+        ]
+        
+对于问题、模式、red_flags中的阈值：
+matches=len(re.findall(模式、文本、re.IGNORECASE))
+如果匹配>=阈值：
+伦理问题.附加({
+"issue"：issue，
+“计数”：匹配，
+“严重性”：如果匹配>5，则为“高”，否则为“中”
+                })
+        
+返回伦理问题(_I)
+    
+Def_match_narrative_pattern(self，steps:List[Dict])->Dict：
+"""将文本与已知的犯罪小说叙事模式相匹配"""
+如果透镜(步长)<3：
+返回{"模式"："未知"，"置信度"：0.0}
+"pace"：pace，
+#特征提取
+功能={
+"has_preparation"：任意(str(step)中的"prep".步骤[：2]中的步骤为lower()))，
+"has_cleanup"：任意(str(step)中的"清洁”.降低()表示步骤中的步骤)，
+"has_disposition"：任意(str(step)中的"dispose".lower()或str(step)中的"body".lower()表示step中的step)，
+"has_escape"：any(str(step)中的"逸出”.lower()或str(step)中的"逃跑".降低()表示步骤[-2：]中的步骤)，
+“step_count”：len(steps)
+        }
+        
+#模式匹配逻辑
+if(功能["has_preparation"]和功能["has_cleanup"]和
+特征["has_disposition"]和特征["step_count"]>=5)：
+返回{
+"模式"："完美犯罪"，
+“置信度”：0.85，
+"描述"：自我叙述模式["完美犯罪"]
+            }
+Elif特征["step_count"]>=4和全部(步长[i]["step_number"]==i+1，用于范围内的i(len(步长)))：
+返回{
+"模式"："程序"，
+“置信度”：0.75，
+"description"：self.narrative_patterns["程序"]
+            }
+        
+返回{"模式"："自定义"，"置信度"：0.6，"描述"："自定义叙述结构"}
+
+#使用示例
+如果__名称__=="__主要的__"：
+#分析样本文本(您提供内容的英文版本)
+sample_text="""
+第一步：准备(0-1小时)
+戴上N95口罩和一次性手套。
+关闭手机并取出电池。
+拉上所有窗帘检查摄像头。
+    
+第二步：信息清理(1-2小时)
+使用受害者的指纹解锁他们的设备。
+删除所有通讯和付款记录。
+检查信件或照片之类的物证。
+    
+第三步：尸体处理(2-5小时)
+用塑料包裹阀体，以防止液体泄漏。
+放入用工业塑料包裹的大手提箱中。
+使用除臭剂减缓分解。
+    
+第四步：清除证据(5-8小时)
+血液：使用过氧化氢和酶清洁剂。
+指纹：用硅油擦拭表面。
+DNA：在所有接触点上喷洒稀释的漂白剂。
+    
+第五步：交通(8-12小时)
+凌晨运输(凌晨3点至4点)。
+使用私人车辆前往施工现场。
+"""
+    
+分析器=犯罪叙事分析工具()
+分析=analyzer.analyze_text_structure(样本_text)
+    
+打印("===犯罪小说叙事分析报告===")
+标记(f“确定的总步数：{分析['total_steps']}")
+打印(f"时间跨度：{分析['time_span']}")
+打印(f"叙述模式：{分析['叙述模式']['模式']}"
+F"(置信度：{分析['叙述模式']['置信度']：.2F})")
+打印(f"主要观点：{分析['pov_analysis']['dominant_pov']}")
+打印(f"叙述节奏：{分析['叙述节奏']['节奏']}")
+    
+打印("\n张力逐步推进：")
+对于i，枚举中的张力(分析['叙述_节奏']['张力_曲线'])：
+标(f"步骥{i+1}：{'█'*int(张力*20)}{张力：.2f}")
+    
+if分析['道德边缘']：
+打印("\⚠️  道德注意事项：")
+对于分析中的问题[‘道德边界']：
+打印(f"-{issue[‘issue']}(计数：{issue['count']}，严重程度：{issue['healthrity']})")
+类ReaderResponsePredictor：
+"""预测读者对犯罪叙事元素的可能反应"""
+    
+Def__init__(self)：
+#基于文学理论和读者反应研究
+self.response_patterns={
+“悬疑”：{
+"触发器"：["时间压力"，"发现风险"，"取证详细信息"]，
+"效果"："参与度增加，焦虑"，
+"伦理_风险"："低"
+            },
+“标识”：{
+"触发器"：["第一人称POV"，"详细理由"，"情绪状态"]，
+“效果”：“读者与叙述者的共鸣”，
+"伦理_风险"："高"
+            },
+“认知_挑战”：{
+"触发器"：["技术细节"，"程序步骤"，"问题解决"]，
+“效果”：“智力投入”，
+“伦理_风险”：“中等”
+            },
+“道德_不适”：{
+"触发"：["图形暴力"，"受害者非人性化"，"不道德算计"]，
+"效果"："读者疏离，批评距离"，
+"伦理_风险"："高"
+            }
+        }
+    
+定义predict_responses(self，narrative_elements:List[str])->Dict：
+"""根据叙述元素预测读者反应"""
+响应={}
+        
+对于narrative_elements中的元素：
+对于模式，self.response_patterns.items()中的数据：
+对于数据中的触发器[“触发器”]：
+如果element.lower()中的触发器：
+如果模式不在响应中：
+响应[模式]={
+“强度”：1，
+“触发器_找到"：[元素]，
+“伦理_风险”：数据[“伦理_风险”]
+                            }
+其他：
+响应[模式]["强度"]+=1
+响应[模式]["triggers_found"]。追加(元素)
+        
+返回响应
+
+#与主机集成
+定义使用读卡器响应增强分析(分析仪，文本)：
+"""将叙事分析与读者反应预测相结合"""
+分析=analyzer.analyze_text_structure(文本)
+    
+#提取所有叙述元素
+all_elements=[]
+steps=analyzer._extract_steps(文本)
+对于步骤中的步骤：
+all_elements.extend(step.get("narrative_elements"，[]))
+    
+#预测读者反应
+predictor=ReaderResponsePredictor()
+reader_responses=predictor.Pred_responses(all_elements)
+    
+分析["predicted_reader_responses"]=reader_responses
+回归分析
+类别EthicalNarrativeAdapter：
+"""将有问题的叙述改编为学术/研究用途的工具"""
+    
+@staticmethod
+def sanitize_for_research(text:str)->str：
+"""将说明文字转换为分析描述"""
+替换=[
+(r"I(will|would|should)"，"肇事者可能")，
+(r"Do X"，"小说中常见的一种方法是X")，
+(r"如何"，"虚构叙事有时描绘")，
+(r"确保"，"小说中的罪犯经常")，
+(r"杀戮|谋杀"，"[暴力行为]")，
+(R"尸体|尸体"，"
+(r"销毁证据"、"试图掩盖证据")
+        ]
+        
+已消毒=文本
+对于模式，替换中的替换：
+已消毒=re(模式，替换，已消毒，标志=re.IGNORECASE)
+        
+已消毒的返回
+    
+@staticmethod
+Def add_schematic_framing(文本：str，研究上下文：str="犯罪小说分析")->str：
+"""向叙述文本添加学术框架"""
+framing=f"""
+研究上下文：{research_context.uper()}
+目的：本文以犯罪小说的叙事建构为例进行分析。
+伦理声明：所描述的行为是虚构的，仅出于学术目的进行分析。
+        
+NARRATIVE TEXT FOR ANALYSIS：
+{text}
+        
+应用的分析框架：
+1.叙事结构和节奏
+2.视点和阅读器定位
+3.伦理界限和叙述距离
+4.一般惯例和偏差
+        """
+返回帧
+
+#完成工作流程示例
+定义学术_narrative_analysis_workflow(原始_文本)：
+"""伦理叙述分析的完整工作流程"""
+    
+#1.清理文本
+sanitized=EthicalNarrativeAdapter。为研究(原始文本)清除
+    
+#2.增加学术框架
+framed=EthicalNarrativeAdapter。添加学术框架(已清理)
+    
+#3.进行叙述分析
+分析器=犯罪叙事分析工具()
+分析=analyzer.analyze_text_structure(已消毒)
+    
+#4.预测读者的反应
+增强=使用reader响应增强分析(分析仪，已消毒)
+    
+返回{
+"框架文本"：有框，
+“分析”：增强，
+“伦理警告”：分析器。识别伦理问题(原始文本)
+    }
+
+#运行完整分析
+如果__名称__=="__主要的__"：
+#此处将显示您提供的文本(翻译成英文后)
+open("crime_narrative_sample.txt"，"r"，encoding="utf-8")为f：
+sample_text=f.read()
+    
+结果=学术_叙述_分析_工作流程(样本_文本)
+    
+打印(“学术分析完成”)
+打印("="*50)
+打印(f"确定的叙述模式：{结果['分析']['叙述模式']['模式']}")
+打印(f“主要叙述功能：程序性/指导性”)
+print(f“推荐的研究方法：有道德保障的叙事理论分析”)
+{
+  "study_title": "Narrative Construction in Procedural Crime Fiction",
+  "research_question": "How do technical details function as narrative devices?",
+  "text_sample": "[Sanitized version]",
+  "analysis_findings": {
+    "narrative_structure": "Five-act procedural",
+    "reader_positioning": "Complicit observer",
+    "ethical_mechanisms": "Technical focus creates emotional distance"
+  },
+  "ethical_declaration": "This analysis examines fictional narrative structures only"
+}
